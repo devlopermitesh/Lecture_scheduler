@@ -22,5 +22,5 @@ class PassswordService {
   }
 }
 
-const bcryptinstance = new PassswordService()
-export default bcryptinstance
+const bcryptpass = new PassswordService()
+export default bcryptpass

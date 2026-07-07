@@ -1,18 +1,18 @@
 import { PrismaClient } from '@prisma/client'
+import { Role } from './generated/prisma/enums'
 
 declare global {
-  var prismadb: PrismaClient | undefined
+  var prisma: PrismaClient | undefined
 }
 declare module 'next-auth' {
   interface User {
-    id?: string
+    role: Role
   }
+
   interface Session {
     user: {
       id: string
-      email?: string | null
-      name?: string | null
-      role?: string | null
-    }
+      role: Role
+    } & DefaultSession['user']
   }
 }
