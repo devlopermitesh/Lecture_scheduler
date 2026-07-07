@@ -2,6 +2,7 @@
   "name": "lecture_scheduler",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,6 +10,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "lint-staged": "lint-staged",
+    "format": "prettier --write **/*.{js,jsx,ts,tsx,json,css,md}",
     "prepare": "husky"
   },
   "dependencies": {
