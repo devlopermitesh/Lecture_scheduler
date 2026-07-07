@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lecture Scheduler
 
-## Getting Started
+A full-stack lecture scheduling application built to manage courses, instructors, and lecture assignments while preventing scheduling conflicts.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Admin Panel
+
+- View all registered instructors
+- Add new courses with image upload
+- Create multiple lectures (batches) for each course
+- Assign instructors to specific lectures with dates
+- Automatic conflict detection to prevent double-booking of instructors on the same day
+
+### Instructor Panel
+
+- Secure login system
+- View all assigned lectures
+- See course name, date, and other details
+
+## Tech Stack
+
+- **Frontend**: Next.js (App Router)
+- **Backend**: Next.js Route Handlers
+- **Database**: PostgreSQL
+- **ORM**: Prisma
+- **Authentication**: To be implemented (NextAuth.js)
+- **Deployment**: Vercel
+
+## Business Rule
+
+An instructor cannot be assigned to more than one lecture on the same date. The application checks for conflicts before creating a lecture and shows a proper validation message if a conflict exists.
+
+## Database Schema
+
+### Instructor
+
+- `id`
+- `name`
+- `email`
+
+### Course
+
+- `id`
+- `name`
+- `level`
+- `description`
+- `image`
+
+### Lecture
+
+- `id`
+- `courseId`
+- `instructorId`
+- `lectureDate`
+
+## Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/devlopermitesh/Lecture_scheduler
+   cd lecture_scheduler
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Configure environment variables:
+   Create a `.env` file in the root and add:
+
+   ```env
+   DATABASE_URL="your_postgresql_connection_string_here"
+   ```
+
+4. Run Prisma migrations:
+
+   ```bash
+   npx prisma migrate dev
+   ```
+
+5. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+## Project Structure
+
+```
+app/           # Pages and API routes
+components/    # Reusable components
+lib/           # Utilities and Prisma client
+prisma/        # Schema and migrations
+public/        # Static files
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Live Demo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+github.com/devlopermitesh/Lecture_scheduler
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Source Code
 
-## Learn More
+github.com/devlopermitesh/Lecture_scheduler
 
-To learn more about Next.js, take a look at the following resources:
+## Screen Recording
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+github.com/devlopermitesh/Lecture_scheduler
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Notes**  
+This project was developed as a technical assessment to demonstrate full-stack development skills, relational database design with Prisma, CRUD operations, and smart scheduling conflict validation logic.
