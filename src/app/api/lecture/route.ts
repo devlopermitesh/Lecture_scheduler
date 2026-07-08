@@ -12,10 +12,27 @@ import { ConflictError, NotFoundError } from '@/utils/apierror'
  */
 export const GET = asyncHandler(async () => {
   //Admin only Access
+
   await requireRole([Role.ADMIN])
 
-  const lectures = await prisma.lecture.findMany()
-
+  const lectures = await prisma.lecture.findMany({
+    include: {
+      course: {
+        select: {
+          title: true,
+        },
+      },
+      instructor: {
+        select: {
+          name: true,
+          email: true,
+        },
+      },
+    },
+    orderBy: {
+      date: 'desc',
+    },
+  })
   return NextResponse.json({ success: true, data: lectures }, { status: 200 })
 })
 

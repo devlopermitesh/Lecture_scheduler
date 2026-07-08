@@ -23,20 +23,21 @@ const DashboardHeader = () => {
     },
 
     {
-      path: '/instructor',
+      path: '/dashboard/instructor',
       label: 'Instructor',
-      active: pathname === '/instructor',
+      active: pathname === '/dashboard/instructor',
     },
 
     {
-      path: '/course',
+      path: '/dashboard/course',
       label: 'Course',
-      active: pathname === '/course',
+
+      active: pathname.startsWith('/dashboard/course'),
     },
     {
-      path: '/lecture',
+      path: '/dashboard/lecture',
       label: 'Lecture',
-      active: pathname === '/lecture',
+      active: pathname === '/dashboard/lecture',
     },
   ]
   return (

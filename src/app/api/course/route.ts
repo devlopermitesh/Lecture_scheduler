@@ -1,6 +1,4 @@
-import { UnauthorizedError } from '@/utils/apierror'
 import { asyncHandler } from '@/utils/asynchandler'
-import { getSession } from '@/utils/getSession'
 import { prisma } from '@/lib/prisma'
 import { NextRequest, NextResponse } from 'next/server'
 import { Role } from '@/generated/prisma/enums'
@@ -27,9 +25,18 @@ export const POST = asyncHandler(async (req: NextRequest) => {
  * GET /api/course
  * return getAll courses - Admin only accessible
  */
-export const GET = asyncHandler(async (req: NextRequest) => {
+export const GET = asyncHandler(async () => {
   // Admin only Access
   await requireRole([Role.ADMIN])
-  const courses = await prisma.course.findMany()
+  const courses = await prisma.course.findMany({
+    select: {
+      id: true,
+      title: true,
+      description: true,
+      image: true,
+      level: true,
+    },
+  })
+  console.log('Courses', courses)
   return NextResponse.json({ success: true, data: courses }, { status: 200 })
 })
