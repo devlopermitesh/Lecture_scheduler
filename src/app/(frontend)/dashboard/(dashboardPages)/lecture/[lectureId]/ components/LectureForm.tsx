@@ -24,10 +24,13 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Calendar } from '@/components/ui/calendar'
 import { cn } from '@/lib/utils'
+import z from 'zod'
 
 interface LectureFormProps {
   initialData: CreateLectureInput | null
 }
+
+type CreateLectureFormInput = z.input<typeof createLectureSchema>
 
 export default function LectureForm({ initialData }: LectureFormProps) {
   const router = useRouter()
@@ -76,7 +79,7 @@ export default function LectureForm({ initialData }: LectureFormProps) {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<CreateLectureInput>({
+  } = useForm<CreateLectureFormInput, any, CreateLectureInput>({
     resolver: zodResolver(createLectureSchema),
     defaultValues: {
       instructorId: initialData?.instructorId ?? undefined,
@@ -93,6 +96,7 @@ export default function LectureForm({ initialData }: LectureFormProps) {
       }
 
       const response = await axios.post('/api/lecture', values)
+      console.log('Response', response)
 
       if (response.data.success) {
         toast.success('Lecture created successfully!')
@@ -101,9 +105,10 @@ export default function LectureForm({ initialData }: LectureFormProps) {
       }
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        toast.error(error.response?.data?.message ?? 'Something went wrong.')
+        toast.error(error.response?.data?.error ?? 'Something went wrong.')
       } else {
         toast.error('Something went wrong.')
+        console.log('Error', error)
       }
     }
   }
@@ -207,13 +212,13 @@ export default function LectureForm({ initialData }: LectureFormProps) {
                       )}
                     >
                       <CalendarIcon className="mr-2 h-4 w-4" />
-                      {field.value ? format(field.value, 'PPP') : <span>Pick a date</span>}
+                      {field.value ? format(field.value as Date, 'PPP') : <span>Pick a date</span>}
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0" align="start">
                     <Calendar
                       mode="single"
-                      selected={field.value}
+                      selected={field.value as Date | undefined}
                       onSelect={(date) => field.onChange(date)}
                       autoFocus
                     />
@@ -225,7 +230,7 @@ export default function LectureForm({ initialData }: LectureFormProps) {
             {errors.date && <p className="text-sm text-destructive">{errors.date.message}</p>}
           </div>
 
-          <div className="flex justify-end border-t pt-6">
+          <div className="flex justify-end border-t pt-6 py-6">
             <Button type="submit" disabled={isSubmitting} className="w-full md:w-44">
               {isSubmitting ? 'Saving...' : initialData ? 'Update Lecture' : 'Create Lecture'}
             </Button>

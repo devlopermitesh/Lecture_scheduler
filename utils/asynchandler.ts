@@ -31,7 +31,7 @@ export const asyncHandler = <T extends Record<string, string> = Record<string, s
             success: false,
             error: error.message,
           },
-          { status: 500 }
+          { status: error.statusCode }
         )
       }
 

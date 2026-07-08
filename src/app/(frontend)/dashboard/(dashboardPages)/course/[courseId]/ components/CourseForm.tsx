@@ -55,11 +55,7 @@ export default function CourseForm({ initialData }: CourseFormProps) {
         router.refresh()
       }
     } catch (error) {
-      if (axios.isAxiosError(error)) {
-        toast.error(error.response?.data?.message ?? 'Something went wrong.')
-      } else {
-        toast.error('Something went wrong.')
-      }
+      console.error(error)
     }
   }
 

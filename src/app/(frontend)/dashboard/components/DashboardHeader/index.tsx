@@ -19,25 +19,24 @@ const DashboardHeader = () => {
     {
       path: '/dashboard',
       label: 'Dashboard',
-      active: pathname === '/dashboard',
+      active: pathname.startsWith('/dashboard'),
     },
 
     {
       path: '/dashboard/instructor',
       label: 'Instructor',
-      active: pathname === '/dashboard/instructor',
+      active: pathname.startsWith('/dashboard/instructor'),
     },
 
     {
       path: '/dashboard/course',
       label: 'Course',
-
       active: pathname.startsWith('/dashboard/course'),
     },
     {
       path: '/dashboard/lecture',
       label: 'Lecture',
-      active: pathname === '/dashboard/lecture',
+      active: pathname.startsWith('/dashboard/lecture'),
     },
   ]
   return (

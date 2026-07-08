@@ -54,7 +54,7 @@ export const POST = asyncHandler(async (req: NextRequest) => {
       id: true,
     },
   })
-
+  console.log('data', data)
   if (!Instructor || !Instructor.id) {
     throw new NotFoundError('Instructor does not exist anymore!')
   }
@@ -72,18 +72,24 @@ export const POST = asyncHandler(async (req: NextRequest) => {
   if (!course || !course.id) {
     throw new NotFoundError('Course does not exist anymore!')
   }
+  const startOfDay = new Date(data.date)
+  startOfDay.setHours(0, 0, 0, 0)
 
+  const endOfDay = new Date(data.date)
+  endOfDay.setHours(23, 59, 59, 999)
   //find the lecture if instructure is already busy on same day
   const busylecture = await prisma.lecture.findFirst({
     where: {
       instructorId: Instructor?.id,
-      date: data.date,
+      date: {
+        gte: startOfDay,
+        lte: endOfDay,
+      },
     },
   })
   if (busylecture) {
     throw new ConflictError('Instructor already assigned on this date')
   }
-
   const lectures = await prisma.lecture.create({
     data,
   })
